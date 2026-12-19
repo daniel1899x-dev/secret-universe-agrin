@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b18">
+<title>SECRET UNIVERSE — AGRIN</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap');
+:root{--gold:#e8c982;--muted:#a9abc3;--bg:#090b18}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f8f4eb;background:radial-gradient(ellipse at 50% 0%,#252447 0%,#101226 42%,#070914 100%);font-family:Vazirmatn,sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 78% 12%,#fff 98%,transparent),radial-gradient(1px 1px at 43% 35%,#fff 98%,transparent),radial-gradient(1px 1px at 88% 63%,#fff 98%,transparent),radial-gradient(1px 1px at 21% 76%,#fff 98%,transparent),radial-gradient(1px 1px at 65% 87%,#fff 98%,transparent);background-size:310px 280px;opacity:.7}
+main{width:min(760px,92vw);margin:auto;padding:34px 0 60px;position:relative}
+.eyebrow{font:500 12px 'Cormorant Garamond',serif;letter-spacing:5px;color:var(--gold);text-align:center;direction:ltr}
+h1{font:500 clamp(31px,7vw,54px) 'Cormorant Garamond',serif;letter-spacing:3px;text-align:center;margin:10px 0 4px;direction:ltr}
+.subtitle{text-align:center;color:var(--muted);font-size:13px;margin:0 0 30px}
+.panel{border:1px solid #d6bd8050;background:#111429b8;backdrop-filter:blur(12px);border-radius:22px;padding:24px;box-shadow:0 20px 70px #0005}
+.center{text-align:center}
+button{font-family:inherit;cursor:pointer;border:1px solid #d7bd7a88;color:#f7e8c4;background:linear-gradient(135deg,#3b3155,#171a31);border-radius:999px;padding:12px 23px;font-size:14px;transition:.2s}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 25px #d5b66b22}
+input{font-family:inherit;background:#090d20;border:1px solid #d6bd8055;border-radius:12px;padding:13px;color:white;text-align:center;width:min(270px,100%);font-size:15px;outline:none}
+.hidden{display:none!important}
+.stars{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:25px 0}
+.star{aspect-ratio:1;border:1px solid #d9c17b55;border-radius:18px;background:linear-gradient(145deg,#282846,#11152b);display:grid;place-items:center;font-size:clamp(25px,7vw,40px);color:#e8cf91;cursor:pointer;transition:.25s;user-select:none}
+.star:hover{transform:scale(1.06);background:#343052}
+.star.opened{background:linear-gradient(145deg,#62513c,#28243a);box-shadow:0 0 24px #e8c98230}
+.progress{height:4px;background:#ffffff18;border-radius:5px;overflow:hidden;margin:16px 0 5px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9c7d4a,#f3dca2);transition:.3s}
+.small{color:var(--muted);font-size:12px}
+h2{font-size:20px;font-weight:500;color:var(--gold);margin:0 0 14px}
+.message{line-height:2.1;font-size:15px;color:#eee9df;white-space:pre-line}
+.modal{position:fixed;inset:0;background:#03040bd9;display:grid;place-items:center;padding:18px;z-index:5}
+.modal .panel{width:min(520px,100%);max-height:85vh;overflow:auto}
+.close{float:left;padding:7px 13px}
+.final{font:500 clamp(24px,6vw,38px) 'Cormorant Garamond',serif;direction:ltr;text-align:center;line-height:1.4;color:#f0d99f;margin:24px 0}
+footer{text-align:center;color:#777b99;font:12px 'Cormorant Garamond',serif;letter-spacing:2px;margin-top:30px;direction:ltr}
+@media(max-width:520px){main{padding-top:25px}.panel{padding:19px}.stars{gap:7px}.star{border-radius:13px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">A PRIVATE UNIVERSE</div>
+  <h1>SECRET UNIVERSE</h1>
+  <p class="subtitle">یه جهان کوچیک که فقط برای آگرین ساخته شده ✦</p>
 
+  <section class="panel center" id="gate">
+    <div style="font-size:38px;margin-bottom:8px">✧</div>
+    <h2>ورود به جهان مخفی</h2>
+    <p class="message" style="font-size:14px">بعضی جهان‌ها روی نقشه نیستن؛<br>باید راه ورودشون رو بلد باشی.</p>
+    <p class="small">رمز ورود: اسم کسی که این جهان براش ساخته شده</p>
+    <input id="pass" placeholder="اسم رو بنویس..." autocomplete="off">
+    <div style="margin-top:15px"><button onclick="enter()">باز کردن دروازه</button></div>
+    <p class="small" id="error" style="color:#e7a5a5"></p>
+  </section>
+
+  <section class="hidden" id="universe">
+    <div class="panel center">
+      <h2>خوش اومدی، آگرین</h2>
+      <p class="message">اینجا پنج تا ستاره هست. هر کدوم یه تکه از حرف‌هاییه که شاید همیشه فرصت گفتنشون نبوده.\nهمه‌شون رو لمس کن تا ستاره‌ی آخر ظاهر بشه.</p>
+      <div class="progress"><span id="bar"></span></div>
+      <p class="small" id="count">۰ از ۵ ستاره کشف شده</p>
+      <div class="stars">
+        <div class="star" onclick="openStar(0)" id="s0">✦</div>
+        <div class="star" onclick="openStar(1)" id="s1">✧</div>
+        <div class="star" onclick="openStar(2)" id="s2">✦</div>
+        <div class="star" onclick="openStar(3)" id="s3">✧</div>
+        <div class="star" onclick="openStar(4)" id="s4">✦</div>
+      </div>
+      <div class="hidden" id="lastStar"><button onclick="showFinal()">ستاره‌ی آخر رو پیدا کن ✨</button></div>
+    </div>
+  </section>
+  <footer>MADE OF LITTLE MOMENTS & A LOT OF HEART</footer>
+</main>
+
+<div class="modal hidden" id="modal" onclick="if(event.target===this)closeModal()">
+ <div class="panel">
+  <button class="close" onclick="closeModal()">بستن ×</button>
+  <div id="modalBody" style="clear:both;padding-top:15px"></div>
+ </div>
+</div>
+
+<script>
+const items=[
+ {title:"01 — خاطره",text:"بعضی لحظه‌ها شاید برای بقیه معمولی باشن، ولی برای من یه گوشه‌ی خاص توی ذهنم دارن.\n\nاز اون لحظه‌هایی که بی‌هوا یادشون می‌افتم و لبخند میاد روی صورتم.\n\nاین ستاره برای تمام لحظه‌های کوچیکیه که کنار تو، بزرگ شدن."},
+ {title:"02 — چیزی که می‌بینم",text:"کاش گاهی می‌تونستی خودتو از چشم من ببینی.\nنه فقط قشنگی ظاهرت؛ اون شیطنت، اون مدل خندیدن و اون جزئیاتی که شاید خودت اصلاً حواست بهشون نیست.\n\nتو خیلی بیشتر از چیزی که فکر می‌کنی دوست‌داشتنی‌ای."},
+ {title:"03 — یک راز",text:"یه راز کوچیک:\nگاهی وسط شلوغ‌ترین روزها، فقط فکر کردن به یه نفر می‌تونه حال آدم رو عوض کنه.\n\nحدس بزن اون یه نفر کیه؟"},
+ {title:"04 — نامه به آینده",text:"برای آگرینِ آینده:\nامیدوارم وقتی اینو می‌خونی، هنوز کلی دلیل برای خندیدن داشته باشی؛ کلی آرزوی تازه، تجربه‌های قشنگ و روزهایی که دلت بخواد دوباره زندگی‌شون کنی.\n\nامیدوارم همیشه مراقب خودت و روحت باشی."},
+ {title:"05 — حرف آخر",text:"من قرار نیست ادعا کنم همه‌چی همیشه آسونه یا همیشه بی‌نقص پیش می‌ره.\nفقط می‌خوام بدونی این جهان کوچیک رو با فکر تو ساختم؛ چون بعضی آدما ارزش یه گوشه‌ی مخصوص توی دنیا رو دارن.\n\nاین ستاره برای توئه."}
+];
+let opened=new Set();
+function enter(){const v=document.getElementById('pass').value.trim().toLowerCase();if(['آگرین','اگرین','agrin','agreen'].includes(v)){document.getElementById('gate').classList.add('hidden');document.getElementById('universe').classList.remove('hidden')}else{document.getElementById('error').textContent='این اسم، کلید این جهان نیست :)'}}
+document.getElementById('pass').addEventListener('keydown',e=>{if(e.key==='Enter')enter()});
+function openStar(i){if(opened.has(i))return;opened.add(i);document.getElementById('s'+i).classList.add('opened');document.getElementById('s'+i).textContent='★';document.getElementById('count').textContent=toFa(opened.size)+' از ۵ ستاره کشف شده';document.getElementById('bar').style.width=(opened.size*20)+'%';document.getElementById('modalBody').innerHTML='<h2>'+items[i].title+'</h2><div class="message">'+items[i].text+'</div>';document.getElementById('modal').classList.remove('hidden');if(opened.size===5)document.getElementById('lastStar').classList.remove('hidden')}
+function closeModal(){document.getElementById('modal').classList.add('hidden')}
+function toFa(n){return n.toLocaleString('fa-IR')}
+function showFinal(){document.getElementById('modalBody').innerHTML='<div style="text-align:center;font-size:38px">✧</div><h2 class="center">پیام از قلب این جهان</h2><div class="message center">آگرین، بین تمام مسیرهایی که زندگی می‌تونست جلو پام بذاره، قلب من انتخاب خودش رو کرده.\n\nلطفاً خیلی مراقب خودت و این عشق بینمون باش ❤️</div><div class="final">My heart has made its choice.<br>And it is you.</div><p class="small center">پایان این جهان نیست؛ فقط آخرین ستاره بود.</p>';document.getElementById('modal').classList.remove('hidden')}
+</script>
+</body>
+</html>
